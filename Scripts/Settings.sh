@@ -17,12 +17,12 @@ ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
 for file in "$ROUTER_TOOL" "$WIFI_UC"; do
 	[ -f "$file" ] || continue
 	# 同时兼容 UCI 的空格格式和 mac80211.uc 的等号格式。
-	sed -E -i "s/(\bssid[[:space:]]*=?[[:space:]]*)'[^']*'/\1'$WRT_SSID'/g" "$file"
+	sed -E -i "s/(\bssid[[:space:]]*=?[[:space:]]*)'.*'/\1'$WRT_SSID'/g" "$file"
 	# 空密码使用开放网络；同时清空 key，避免保留上游默认密码。
 	if [ -z "${WRT_WORD:-}" ]; then
-		sed -E -i "s/(\bencryption[[:space:]]*=?[[:space:]]*)'[^']*'/\1'none'/g; s/(\bkey[[:space:]]*=?[[:space:]]*)'[^']*'/\1''/g" "$file"
+		sed -E -i "s/(\bencryption[[:space:]]*=?[[:space:]]*)'.*'/\1'none'/g; s/(\bkey[[:space:]]*=?[[:space:]]*)'.*'/\1''/g" "$file"
 	else
-		sed -E -i "s/(\bencryption[[:space:]]*=?[[:space:]]*)'[^']*'/\1'psk2+ccmp'/g; s/(\bkey[[:space:]]*=?[[:space:]]*)'[^']*'/\1'$WRT_WORD'/g" "$file"
+		sed -E -i "s/(\bencryption[[:space:]]*=?[[:space:]]*)'.*'/\1'psk2+ccmp'/g; s/(\bkey[[:space:]]*=?[[:space:]]*)'.*'/\1'$WRT_WORD'/g" "$file"
 	fi
 done
 
