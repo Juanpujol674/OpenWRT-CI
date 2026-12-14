@@ -4,7 +4,7 @@
 name: Cache-Clean
 
 on:
-  #自动清理：每周一早上4点
+  #自动清理：每周日北京时间20:12
   schedule:
     - cron: 12 12 * * 0
   #手动清理
