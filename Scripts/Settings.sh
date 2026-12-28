@@ -13,7 +13,7 @@ find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js" -exec se
 
 #修改默认WIFI账号密码
 WIFI_UC="./package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
-ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
+ROUTER_TOOL="./package/viking/luci-app-router-tool/root/etc/config/router-tool"
 for file in "$ROUTER_TOOL" "$WIFI_UC"; do
 	[ -f "$file" ] || continue
 	# 同时兼容 UCI 的空格格式和 mac80211.uc 的等号格式。
