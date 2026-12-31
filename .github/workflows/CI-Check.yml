@@ -25,3 +25,5 @@ jobs:
         run: python3 .github/tests/test_extras.py
       - name: Check zashboard preinstallation
         run: python3 .github/tests/test_zashboard.py
+      - name: Compile and stage pinned xxmesh packages
+        run: bash .github/scripts/check-xxmesh-build.sh

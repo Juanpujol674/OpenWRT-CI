@@ -46,6 +46,15 @@ HomeProxy/sing-box、Samba4/内核 SMB 服务、苹果 USB 网络及 coremark/ip
 
 所有平台，包括手动选择的 `TEST`，统一加载 `Config/COMMON.txt`：
 
+- 集成 [xxxpush/xxmesh](https://github.com/xxxpush/xxmesh) 的 `luci-app-zmesh`、
+  `zmeshd`、`zmeshd-ir`、`zmesh-ctl`，以及
+  [xxxpush/xxmesh-agent](https://github.com/xxxpush/xxmesh-agent) 的 `zmesh-agent`。
+  两个仓库分别固定在 `dfa7abb8bd021463d7dbf68a1e1638ce18e42a71` 和
+  `a5181cd4c22c9b7c99aff51b7a6cb4f208ca4377`，版本入口为 `Scripts/Extras.sh`。
+  默认保留上游的 OpenWrt 后端和完整主控协议配置；Mesh 出厂为停用状态，刷机后在 LuCI 中选择主控/代理角色并配置。
+  不支持无线的硬件仍可编入组件，但无线 Mesh 功能取决于设备、驱动和 hostapd 支持，尚未实机验证。
+  GitHub CI 执行固定版本的主控和代理构建/安装配方，检查生成文件路径；此检查使用主机 GCC，完整固件仍需目标平台云编译验证。
+
 - 安装 Nikki 和 Tailscale 管理界面；关闭 OpenClash 和 Momo。
   `luci-app-tailscale` 来自 `asvow/luci-app-tailscale` 固定提交
   `534eb3f3acba24dac4e6fee9fa33049b004ef121`，搭配软件源中的 `tailscale`。

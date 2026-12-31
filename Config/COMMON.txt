@@ -21,6 +21,14 @@ CONFIG_PACKAGE_usbutils=y
 CONFIG_PACKAGE_comgt-ncm=y
 CONFIG_PACKAGE_luci-proto-ncm=y
 
+# xxxpush/xxmesh 主控、管理界面及 xxxpush/xxmesh-agent 受控代理。
+# 源码固定版本见 Scripts/Extras.sh；Mesh 运行角色由用户在 LuCI 中配置。
+CONFIG_PACKAGE_luci-app-zmesh=y
+CONFIG_PACKAGE_zmeshd=y
+CONFIG_PACKAGE_zmeshd-ir=y
+CONFIG_PACKAGE_zmesh-ctl=y
+CONFIG_PACKAGE_zmesh-agent=y
+
 # 可选组件精简：n 不编入固件；恢复某类功能时将该组全部改为 y。
 # HomeProxy / sing-box（保留 Nikki / mihomo）
 CONFIG_PACKAGE_luci-app-homeproxy=n

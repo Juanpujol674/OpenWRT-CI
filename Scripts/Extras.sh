@@ -6,6 +6,8 @@ set -euo pipefail
 ROOT=${GITHUB_WORKSPACE:?GITHUB_WORKSPACE is required}
 ONU_REV=3cb13560459f1d51136dac662baa1f399028b2b4
 TAILSCALE_LUCI_REV=534eb3f3acba24dac4e6fee9fa33049b004ef121
+XXMESH_REV=dfa7abb8bd021463d7dbf68a1e1638ce18e42a71
+XXMESH_AGENT_REV=a5181cd4c22c9b7c99aff51b7a6cb4f208ca4377
 
 enabled() { [[ "${!1:-false}" == true ]]; }
 is_airoha() { [[ "${WRT_CONFIG:-}" == AIROHA || "${WRT_CONFIG:-}" == AIROHA-AN758* ]]; }
@@ -21,6 +23,12 @@ clone_pinned() {
 packages() {
     # Remove only exact package directories/symlinks, not similarly named apps.
     local name
+    # These repositories expose zmesh package names, not xxmesh package names.
+    for name in zmesh zmesh-agent luci-app-zmesh; do
+        find ./feeds ./package/feeds -name "$name" -prune -exec rm -rf {} +
+    done
+    clone_pinned xxxpush/xxmesh "$XXMESH_REV" ./package/xxmesh
+    clone_pinned xxxpush/xxmesh-agent "$XXMESH_AGENT_REV" ./package/xxmesh-agent
     find ./feeds ./package/feeds -name luci-app-tailscale -prune -exec rm -rf {} +
     clone_pinned asvow/luci-app-tailscale "$TAILSCALE_LUCI_REV" ./package/luci-app-tailscale
     # The requested UI owns these files; do not install a second copy from
